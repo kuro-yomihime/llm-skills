@@ -22,9 +22,9 @@ SOFTWARE.
 
 ---
 
-Parts of skills/pr-babysit, skills/pr-comments, skills/pr-full-stop,
-skills/pr-refresh, skills/pr-ship, skills/pr-summary, skills/pr-takeover,
-skills/quick-catch-up and skills/review-fix-loop are adapted from tstack
+Parts of skills/pr-babysit, skills/pr-catch-up, skills/pr-comments,
+skills/pr-full-stop, skills/pr-refresh, skills/pr-ship, skills/pr-summary,
+skills/pr-takeover and skills/review-fix-loop are adapted from tstack
 (https://github.com/t3dotgg/tstack, revision
 1a1d7b076a633d31a33b2f3b984b7f9a9351246d), distributed under this license:
 

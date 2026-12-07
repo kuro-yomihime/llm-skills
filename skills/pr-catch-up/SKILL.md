@@ -1,5 +1,5 @@
 ---
-name: quick-catch-up
+name: pr-catch-up
 description: "Get back into flow on an old thread, branch, or PR/MR with minimal cognitive load: drop and clean up obsolete work, or refresh it and give a 15-second ELI5 summary. Trigger when the user says 'catch up' or 'catch me up'."
 license: "MIT. Adapted from t3dotgg/tstack (Copyright (c) 2026 Theo Browne); see the repository LICENSE."
 ---
