@@ -22,7 +22,7 @@ SOFTWARE.
 
 ---
 
-Parts of skills/pr-modernize, skills/pr-ship, skills/pr-summary,
+Parts of skills/pr-refresh, skills/pr-ship, skills/pr-summary,
 skills/pr-comments and skills/pr-babysit are adapted from tstack
 (https://github.com/t3dotgg/tstack, revision
 1085050f3baed1ac724caa4a8166145fb2ac88af), distributed under this license:

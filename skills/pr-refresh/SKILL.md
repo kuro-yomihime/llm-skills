@@ -1,6 +1,6 @@
 ---
-name: pr-modernize
-description: "Bring a stale GitHub PR / GitLab MR up to date and decide whether it should still exist (MODERNIZE, REWORK or CLOSE) before rebasing it. Use when the user asks to rebase, refresh, revive, or modernize an old PR/MR."
+name: pr-refresh
+description: "Bring a stale GitHub PR / GitLab MR up to date and decide whether it should still exist (REFRESH, REWORK or CLOSE) before rebasing it. Use when the user asks to rebase, refresh, revive, update, or modernize an old PR/MR."
 license: "MIT. Adapted from t3dotgg/tstack (Copyright (c) 2026 Theo Browne); see the repository LICENSE."
 ---
 
@@ -10,7 +10,7 @@ A clean rebase proves the commits still apply, not that the change still belongs
 
 ## Guardrails
 
-- Modernizing authorizes rebasing and pushing this PR's own head branch. It does not authorize merging, closing, retargeting the base, or widening scope.
+- Refreshing authorizes rebasing and pushing this PR's own head branch. It does not authorize merging, closing, retargeting the base, or widening scope.
 - Existing worktree changes are the user's. If the worktree is dirty or in use, work in a disposable one (`git worktree add`).
 - The target (base) repository and the head repository are separate. `origin` is often the author's fork, whose `<base>` branch can differ from the target's; never use `origin/<base>` as the base.
 - Push only to the head repository's branch, with `--force-with-lease=refs/heads/<head-branch>:<head-sha>` (`<head-sha>` recorded in step 1). A rejected lease means someone else pushed: fetch and reassess, never fall back to `--force`.
@@ -56,13 +56,13 @@ Done when each question has an answer backed by a commit, a PR/MR link, or a fil
 
 ## 3. Choose a disposition
 
-- **MODERNIZE**: the goal is still useful and the implementation is still the right shape. Continue with step 4.
+- **REFRESH**: the goal is still useful and the implementation is still the right shape. Continue with step 4.
 - **REWORK**: the goal is still useful, but a mechanical rebase would preserve the wrong implementation. Describe the smallest credible rewrite and stop, unless the user also asked for the rework.
 - **CLOSE**: the PR is superseded, obsolete, or no longer worth its cost. Cite the evidence and stop. Do not rebase an obsolete branch; do not close it without explicit permission.
 
 Age is not evidence, and sunk effort is not a reason to keep a PR alive.
 
-## 4. Rebase (MODERNIZE only)
+## 4. Rebase (REFRESH only)
 
 1. Check out `<head-sha>` in a disposable worktree; rebase it onto `<base-sha>` (`git rebase <base-sha>`).
 2. Resolve each conflict by the PR's intent and the base's newer invariants. A conflict that reveals a product or architecture disagreement sends you back to step 3, not to a guess.
@@ -81,7 +81,7 @@ Never merge.
 
 ## Report
 
-Lead with `MODERNIZE`, `REWORK`, or `CLOSE` and the one-line reason. Then:
+Lead with `REFRESH`, `REWORK`, or `CLOSE` and the one-line reason. Then:
 
 - target and head identities, `<base-sha>` and `<merge-base>`;
 - what changed on the base that matters to this PR;
