@@ -33,6 +33,7 @@ Other targets: `make uninstall`, `make lint`, `make link` (link + prune without 
 | `imperative-commits` | Committing changes, splitting work into commits, writing commit messages |
 | `pr-comments` | Triaging review comments on a GitHub PR / GitLab MR |
 | `pr-babysit` | Watching one PR/MR in the background until merge (hermes, openclaw, local timer, remote host) |
+| `pr-refresh` | Rebasing a stale PR/MR and deciding whether it should still exist (refresh, rework, or close) |
 | `pr-ship` | Finishing a branch: verify green, tidy history, push, open PR |
 | `pr-summary` | Writing a PR summary/description for the current branch |
 | `quick-code-review` | Fast read-only review of uncommitted working-tree changes |
@@ -53,6 +54,18 @@ And some others that seem interesting:
 
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd)
 - [blader/humanizer](https://github.com/blader/humanizer)
+
+## Credits
+
+Parts of the `pr-*` skills and `review-fix-loop` are adapted from Theo Browne's [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/1a1d7b076a633d31a33b2f3b984b7f9a9351246d) (MIT, revision `1a1d7b0`); its copyright and license notice are kept in [LICENSE](LICENSE).
+
+| tstack | here |
+|---|---|
+| `modernize`, `catch-up` | `pr-refresh` (close adaptation) |
+| `full-send` (Proof) | `pr-ship` |
+| `file-pr` | `pr-ship`, `pr-summary` |
+| `sol-loop`, `babysit-pr` | `pr-comments`, `pr-babysit`, `review-fix-loop` |
+| `leaving-pr-comments` | `pr-babysit`, `review-fix-loop` |
 
 ## License
 
