@@ -14,7 +14,7 @@ description: "Finish a branch: verify it is green, tidy the commit history, push
 4. **Push** the branch to its remote.
 5. **Find an existing PR/MR** for this branch (`gh pr list --head <branch>`, `glab mr list --source-branch <branch>`). One exists → update it; never open a second.
 6. **Compose** the title and body with the `pr-summary` skill, plus one line per change on how it was proved (or its named limitation), and `Tests kept: none` when no permanent test cleared the repo's bar. If the type of work warrants it, include screenshots in the Overview section.
-7. **Check privacy, then publish.** Check the title, body, and attachments for secrets and private details, then open or update the PR/MR with `gh`, `glab`, the API, or MCP.
+7. **Check privacy, then publish.** Check the title, body, and attachments for secrets and private details, then open or update the PR/MR with `gh`, `glab`, the API, or MCP. Open a real PR/MR rather than a draft when review bots only run on ready PRs. If `gh pr create` hits GitHub's GraphQL rate limit, fall back to REST: `gh api repos/<owner>/<repo>/pulls -f title=... -f head=... -f base=... -F body=@<file>`.
 8. **Clean up** worktrees created for this work, including proof worktrees, plus any temporary files the work left outside the repo.
 
 Merge only when the user asks; shipping ends at an open PR. Shipping grants no merge or extra testing permissions.

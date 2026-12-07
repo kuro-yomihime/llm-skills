@@ -28,4 +28,5 @@ Every comment gets a verdict before any fix is planned. Reviewers are sometimes 
 Done when the intent statement is written and every unresolved comment has a verdict.
 
 Report the intent statement first, then four groups (valid with planned fix, out of scope as follow-ups, invalid with reason, unclear with the question to ask), each item linking its comment.
+If authorized to post replies, check every comment and quote for secrets or private details first, and resolve a review thread only after the forge confirms the reply URL.
 Leave the code unchanged; the user applies the plan, e.g. with the `quick-fix` skill or another agent skill.

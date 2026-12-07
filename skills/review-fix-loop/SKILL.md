@@ -1,6 +1,6 @@
 ---
 name: "review-fix-loop"
-description: "Implementer-driven review loop: after committing, spawn an independent reviewer on a different model, fix or dispute its findings, repeat until MERGE CLEAN (max 5 rounds). Use when you implemented a large change and were told to run the review loop yourself."
+description: "Implementer-driven review loop: after committing, spawn an independent reviewer on a different model (or a 3-provider council when requested), fix or dispute findings, repeat until MERGE CLEAN (max 5 rounds). Use when running a review loop yourself or when the user asks for a 'council' review."
 ---
 
 # Review-fix loop
@@ -12,7 +12,9 @@ The implementer drives the loop; the review stays independent. PR means a GitHub
 - **Independence**: the reviewer runs in a separate session **and** on a model family different from yours. Never review your own work.
 - **Verdict log**: one place holds every verdict and dispute. A branch with an open PR uses the PR comments. Otherwise use `$(git rev-parse --git-common-dir)/review-fix-loop/<branch>.md`, one appended section per round. Fix it in round 1 and name it in every reviewer brief.
 - **Head**: the PR head SHA (Forge table), or `git rev-parse <branch>` without a PR. A verdict counts only if its first line names the current head.
-- **Hard cap: 5 rounds.** Round N = verdicts in the log (first line starts `**Review verdict:`) plus one, so a restarted implementer resumes the count.
+- **Hard cap: 5 rounds.** Round N = verdicts in the log (first line starts `**Review verdict:`) plus one, so a restarted implementer resumes the count. **Budget end is not approval**: if round 5 ends without `MERGE CLEAN`, stop and surface remaining items for the user.
+- **Early stop & stuck disputes:** stop early if a round returns only nits, or if fixes were doc/comment/format-only or deleted low-value tests. If an item stays disputed after two replies, stop looping and present both sides in 2–3 lines for the user to decide.
+- **Diff discipline:** check `git diff --shortstat <base>` after each fix round; if review rounds grew the diff, trim or simplify first. Never agree just to end the loop.
 - **Quota**: reviewer probe or round hits a usage limit → stop and report `BLOCKED (reviewer quota, reset <time|unknown>)`. The review is never waited out, skipped or done by you; the next run picks it up as a re-review.
 - **Never merge.** MERGE CLEAN ends the loop.
 
@@ -51,6 +53,16 @@ Then numbered findings with file:line and severity. Last line: _<model>, <harnes
 Never commit, push, approve or merge. Final line of your output starts with DONE:
 and names where the verdict landed (comment URL or file path).
 ```
+
+## Council mode (optional)
+
+Use when the user asks for a **council** (multi-model review or feedback) instead of a single reviewer:
+
+1. **Prepare first:** address known issues, outstanding comments, and checks before convening (unless replacing the whole implementation).
+2. **Spawn three delegates in parallel:** one strong model from each of three different providers/families (or the user's named members). In T3 Code, resolve models with `orchestrator_capabilities` and launch via `delegate_task`; elsewhere use subagents or `dispatch`. If three providers or a named member are unavailable, report it instead of silently substituting.
+3. **Act as results arrive:** do not wait idle — verify each delegate's findings against the code as it returns, but do not edit files while another delegate is still reading the same checkout. If a delegate is marked non-blocking, do not wait for it and do not record a late score.
+4. **Scoring:** ask each delegate for a `/10` score (tell them not to deduct points for missing permanent tests on narrow fixes/UI polish when proof is provided, and to flag redundant tests). Never add tests or extract helpers solely to chase a higher score once real bugs are fixed.
+5. **Record the table:** if a PR/MR exists, edit its description to add a `## Council review` table (rounds × delegate scores, writing `no score` if none given — never invent one, and never post it as a comment); without a PR/MR, include the table in the final report.
 
 ## Forge
 
