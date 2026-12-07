@@ -27,8 +27,9 @@ Other targets: `make uninstall`, `make lint`, `make link` (link + prune without 
 | `agent-implement` | Acting as the implementation subagent; executing a plan step by step |
 | `agent-review` | Acting as the independent reviewer/QA subagent |
 | `burn-window` | Running one scheduled quota window: probe, reconcile menu, dispatch, report |
-| `dispatch` | Launching, verifying, collecting or scrubbing a background agent thread on a remote host |
-| `fleet-hygiene-pass` | Reaping verified dispatch sessions, checking memory and clearing debris on a dispatch host |
+| `dispatch` | Launching, verifying, collecting or scrubbing a background agent thread on a dispatch host |
+| `dispatch-status` | Reporting fleet status; reaping verified dispatch threads, checking memory and clearing debris on a dispatch host |
+| `fleet` | Per-host fleet profiles (models, harness commands, forge, paths, caps) used by the dispatch skills |
 | `imperative-commits` | Committing changes, splitting work into commits, writing commit messages |
 | `pr-comments` | Triaging review comments on a GitHub PR / GitLab MR |
 | `pr-babysit` | Watching one PR/MR in the background until merge (hermes, openclaw, local timer, remote host) |
