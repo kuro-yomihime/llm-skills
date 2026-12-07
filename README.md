@@ -27,7 +27,6 @@ Other targets: `make uninstall`, `make lint`, `make link` (link + prune without 
 | `agent-implement` | Acting as the implementation subagent; executing a plan step by step |
 | `agent-review` | Acting as the independent reviewer/QA subagent |
 | `burn-window` | Running one scheduled quota window: probe, reconcile menu, dispatch, report |
-| `catch-up` | Getting back into an old thread/branch/PR: drop obsolete work or refresh and give a 15-second ELI5 |
 | `dispatch` | Launching, verifying, collecting or scrubbing a background agent thread on a dispatch host |
 | `dispatch-status` | Reporting fleet status; reaping verified dispatch threads, checking memory and clearing debris on a dispatch host |
 | `fleet` | Per-host fleet profiles (models, harness commands, forge, paths, caps) used by the dispatch skills |
@@ -39,6 +38,7 @@ Other targets: `make uninstall`, `make lint`, `make link` (link + prune without 
 | `pr-ship` | Finishing a branch: verify green, tidy history, push, open PR |
 | `pr-summary` | Writing a PR summary/description for the current branch |
 | `pr-takeover` | Taking over someone else's PR/MR, branch, or thread while preserving original contributor credit |
+| `quick-catch-up` | Getting back into an old thread/branch/PR: drop obsolete work or refresh and give a 15-second ELI5 |
 | `quick-code-review` | Fast read-only review of uncommitted working-tree changes |
 | `quick-fix` | Fixing issues identified earlier in the conversation (user-invoked only) |
 | `review-fix-loop` | Implementer-driven independent review rounds (single reviewer or 3-provider council) until MERGE CLEAN |
@@ -60,13 +60,13 @@ And some others that seem interesting:
 
 ## Credits
 
-Parts of the `pr-*` skills, `catch-up` and `review-fix-loop` are adapted from Theo Browne's [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/1a1d7b076a633d31a33b2f3b984b7f9a9351246d) (MIT, revision `1a1d7b0`); its copyright and license notice are kept in [LICENSE](LICENSE).
+Parts of the `pr-*` skills, `quick-catch-up` and `review-fix-loop` are adapted from Theo Browne's [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/1a1d7b076a633d31a33b2f3b984b7f9a9351246d) (MIT, revision `1a1d7b0`); its copyright and license notice are kept in [LICENSE](LICENSE).
 
 | tstack | here |
 |---|---|
 | `modernize` | `pr-refresh` (close adaptation) |
 | `takeover` | `pr-takeover` (close adaptation) |
-| `catch-up` | `catch-up` (close adaptation), `pr-refresh` |
+| `catch-up` | `quick-catch-up` (close adaptation), `pr-refresh` |
 | `full-stop`, `full-send` | `pr-full-stop`, `pr-ship` (Proof) |
 | `file-pr` | `pr-ship`, `pr-summary` |
 | `sol-loop`, `council` | `review-fix-loop`, `pr-comments` |
