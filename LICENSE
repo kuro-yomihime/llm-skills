@@ -23,9 +23,9 @@ SOFTWARE.
 ---
 
 Parts of skills/pr-refresh, skills/pr-ship, skills/pr-summary,
-skills/pr-comments and skills/pr-babysit are adapted from tstack
-(https://github.com/t3dotgg/tstack, revision
-1085050f3baed1ac724caa4a8166145fb2ac88af), distributed under this license:
+skills/pr-comments, skills/pr-babysit and skills/review-fix-loop are adapted
+from tstack (https://github.com/t3dotgg/tstack, revision
+1a1d7b076a633d31a33b2f3b984b7f9a9351246d), distributed under this license:
 
 MIT License
 

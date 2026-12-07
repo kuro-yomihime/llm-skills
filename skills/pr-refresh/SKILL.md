@@ -4,7 +4,7 @@ description: "Bring a stale GitHub PR / GitLab MR up to date and decide whether 
 license: "MIT. Adapted from t3dotgg/tstack (Copyright (c) 2026 Theo Browne); see the repository LICENSE."
 ---
 
-Adapted from the `modernize` skill of [t3dotgg/tstack](https://github.com/t3dotgg/tstack/blob/1085050f3baed1ac724caa4a8166145fb2ac88af/skills/modernize/SKILL.md) (MIT, Copyright (c) 2026 Theo Browne).
+Adapted from the `modernize` and `catch-up` skills of [t3dotgg/tstack](https://github.com/t3dotgg/tstack/blob/1a1d7b076a633d31a33b2f3b984b7f9a9351246d/skills/modernize/SKILL.md) (MIT, Copyright (c) 2026 Theo Browne).
 
 A clean rebase proves the commits still apply, not that the change still belongs in the product. Decide that first; rebase second.
 
@@ -43,7 +43,7 @@ Read the base commits since the merge base (`git log --oneline <merge-base>..<ba
 
 Look past overlapping lines:
 
-- Has the same user-facing problem already been solved?
+- Has the same user-facing problem already been solved, or is another open PR/MR already further along?
 - Did APIs, types, schemas, dependencies, or module boundaries change under it?
 - Do the PR and the base now both claim the same behaviour or invariant?
 - Was the code it changes deleted, moved, or deliberately simplified?
@@ -58,7 +58,7 @@ Done when each question has an answer backed by a commit, a PR/MR link, or a fil
 
 - **REFRESH**: the goal is still useful and the implementation is still the right shape. Continue with step 4.
 - **REWORK**: the goal is still useful, but a mechanical rebase would preserve the wrong implementation. Describe the smallest credible rewrite and stop, unless the user also asked for the rework.
-- **CLOSE**: the PR is superseded, obsolete, or no longer worth its cost. Cite the evidence and stop. Do not rebase an obsolete branch; do not close it without explicit permission.
+- **CLOSE**: the PR is superseded, obsolete, or no longer worth its cost. Cite the evidence and stop. Do not rebase an obsolete branch; do not close it without explicit permission. If closing in favor of another open PR/MR when authorized, leave shared issues open for that PR/MR to close.
 
 Age is not evidence, and sunk effort is not a reason to keep a PR alive.
 

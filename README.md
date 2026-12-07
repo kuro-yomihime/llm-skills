@@ -57,14 +57,15 @@ And some others that seem interesting:
 
 ## Credits
 
-Parts of the `pr-*` skills are adapted from Theo Browne's [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/1085050f3baed1ac724caa4a8166145fb2ac88af) (MIT, revision `1085050`); its copyright and license notice are kept in [LICENSE](LICENSE).
+Parts of the `pr-*` skills and `review-fix-loop` are adapted from Theo Browne's [t3dotgg/tstack](https://github.com/t3dotgg/tstack/tree/1a1d7b076a633d31a33b2f3b984b7f9a9351246d) (MIT, revision `1a1d7b0`); its copyright and license notice are kept in [LICENSE](LICENSE).
 
 | tstack | here |
 |---|---|
-| `modernize` | `pr-refresh` (close adaptation) |
+| `modernize`, `catch-up` | `pr-refresh` (close adaptation) |
 | `full-send` (Proof) | `pr-ship` |
 | `file-pr` | `pr-ship`, `pr-summary` |
-| `sol-loop`, `babysit-pr` | `pr-comments`, `pr-babysit` |
+| `sol-loop`, `babysit-pr` | `pr-comments`, `pr-babysit`, `review-fix-loop` |
+| `leaving-pr-comments` | `pr-babysit`, `review-fix-loop` |
 
 ## License
 
