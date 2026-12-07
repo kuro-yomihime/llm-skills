@@ -19,7 +19,7 @@ If you wrote the code under review, say so and recommend an independent reviewer
      - tests cover the changed behaviour
      - performance on hot paths
      - bugs and edge cases: empty, null, boundaries, concurrency
-3. For UI changes, also audit against the `impeccable` anti-patterns.
+3. For UI changes, also audit against the `impeccable` anti-patterns (if installed).
 4. Back each suspected bug with a reproduction, or a file:line and the mechanism behind it. Label anything unconfirmed as a question for the author.
 
 Done when every changed file has been read and every requirement has a verdict.

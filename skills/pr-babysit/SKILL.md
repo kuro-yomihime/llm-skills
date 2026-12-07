@@ -18,7 +18,7 @@ Unsure which? Ask the user once, naming the four options. Read only the chosen v
 
 ## Naming
 
-`babysit-<repo>-<pr|mr>-<id>`, e.g. `babysit-llm-sessions-mr-1`. The same string names the job, and every artifact under `REPORT_DIR` (default `~/reports`):
+`babysit-<repo>-<pr|mr>-<id>`, e.g. `babysit-acme-mr-1`. The same string names the job, and every artifact under `REPORT_DIR` (default `~/reports`):
 
 - `<name>_state.json`: authoritative state (State below).
 - `<name>_log.md`: append-only, one line per cycle. Evidence, never control flow.

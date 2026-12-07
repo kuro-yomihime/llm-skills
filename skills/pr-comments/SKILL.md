@@ -28,4 +28,4 @@ Every comment gets a verdict before any fix is planned. Reviewers are sometimes 
 Done when the intent statement is written and every unresolved comment has a verdict.
 
 Report the intent statement first, then four groups (valid with planned fix, out of scope as follow-ups, invalid with reason, unclear with the question to ask), each item linking its comment.
-Leave the code unchanged; the user applies the plan, e.g. with `/fix` or through another agent skill.
+Leave the code unchanged; the user applies the plan, e.g. with the `quick-fix` skill or another agent skill.

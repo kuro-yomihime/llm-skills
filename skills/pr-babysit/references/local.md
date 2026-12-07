@@ -15,7 +15,7 @@ exec flock -n <REPORT_DIR>/<NAME>.lock \
   timeout 25m <AGENT_CMD> "$(cat <REPORT_DIR>/<NAME>_brief.md)"
 ```
 
-`<AGENT_CMD>` per harness (pick the one the user uses; default to omp; pin a model only if asked):
+`<AGENT_CMD>` per harness (pick the one the user uses; pin a model only if asked):
 
 | Harness | Command |
 |---|---|
