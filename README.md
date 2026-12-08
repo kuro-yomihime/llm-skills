@@ -58,6 +58,7 @@ And some others that seem interesting:
 
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd)
 - [blader/humanizer](https://github.com/blader/humanizer)
+- [cursor/plugins: pstack](https://github.com/cursor/plugins/tree/519d36aa98955bf680db01bcde5fdfba686dc901/pstack)
 
 ## Credits
 
@@ -72,6 +73,17 @@ Parts of the `pr-*` skills and `review-fix-loop` are adapted from Theo Browne's 
 | `file-pr` | `pr-ship`, `pr-summary` |
 | `sol-loop`, `council` | `review-fix-loop`, `pr-comments` |
 | `babysit-pr`, `leaving-pr-comments` | `pr-babysit`, `pr-comments`, `review-fix-loop` |
+
+Parts of `impact-review`, `agent-implement`, `agent-review`, and `quick-code-review` are adapted from Lauren Tan's [cursor/plugins: pstack](https://github.com/cursor/plugins/tree/519d36aa98955bf680db01bcde5fdfba686dc901/pstack) (MIT, revision `519d36a`); its copyright and license notice are kept in [LICENSE](LICENSE).
+
+| pstack | here |
+|---|---|
+| `blast-radius` | `impact-review` (close adaptation) |
+| `prove-it-works` | `agent-implement`, `agent-review` |
+| `fix-root-causes` | `agent-implement`, `agent-review`, `quick-code-review` |
+| `attack-the-premise` | `agent-implement` |
+| `test-behavior-not-implementation` | `agent-review`, `quick-code-review` |
+| `in-your-own-words` | `agent-review` |
 
 ## License
 
