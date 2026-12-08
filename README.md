@@ -30,6 +30,7 @@ Other targets: `make uninstall`, `make lint`, `make link` (link + prune without 
 | `dispatch` | Launching, verifying, collecting or scrubbing a background agent thread on a dispatch host |
 | `dispatch-status` | Reporting fleet status; reaping verified dispatch threads, checking memory and clearing debris on a dispatch host |
 | `fleet` | Per-host fleet profiles (models, harness commands, forge, paths, caps) used by the dispatch skills |
+| `impact-review` | Finding what a change could break outside its diff, and proving the fact it is safe because of |
 | `imperative-commits` | Committing changes, splitting work into commits, writing commit messages |
 | `pr-babysit` | Watching one PR/MR until merge (t3-code, hermes, openclaw, local timer, remote host) |
 | `pr-catch-up` | Getting back into an old thread/branch/PR: drop and clean up obsolete work, or refresh and give a 15-second ELI5 |
