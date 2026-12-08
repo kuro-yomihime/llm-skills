@@ -30,6 +30,7 @@ Other targets: `make uninstall`, `make lint`, `make link` (link + prune without 
 | `dispatch` | Launching, verifying, collecting or scrubbing a background agent thread on a dispatch host |
 | `dispatch-status` | Reporting fleet status; reaping verified dispatch threads, checking memory and clearing debris on a dispatch host |
 | `fleet` | Per-host fleet profiles (models, harness commands, forge, paths, caps) used by the dispatch skills |
+| `impact-review` | Finding what a change could break outside its diff, and proving the fact it is safe because of |
 | `imperative-commits` | Committing changes, splitting work into commits, writing commit messages |
 | `pr-babysit` | Watching one PR/MR until merge (t3-code, hermes, openclaw, local timer, remote host) |
 | `pr-catch-up` | Getting back into an old thread/branch/PR: drop and clean up obsolete work, or refresh and give a 15-second ELI5 |
@@ -57,6 +58,7 @@ And some others that seem interesting:
 
 - [ayghri/i-have-adhd](https://github.com/ayghri/i-have-adhd)
 - [blader/humanizer](https://github.com/blader/humanizer)
+- [cursor/plugins: pstack](https://github.com/cursor/plugins/tree/519d36aa98955bf680db01bcde5fdfba686dc901/pstack)
 
 ## Credits
 
@@ -71,6 +73,17 @@ Parts of the `pr-*` skills and `review-fix-loop` are adapted from Theo Browne's 
 | `file-pr` | `pr-ship`, `pr-summary` |
 | `sol-loop`, `council` | `review-fix-loop`, `pr-comments` |
 | `babysit-pr`, `leaving-pr-comments` | `pr-babysit`, `pr-comments`, `review-fix-loop` |
+
+Parts of `impact-review`, `agent-implement`, `agent-review`, and `quick-code-review` are adapted from Lauren Tan's [cursor/plugins: pstack](https://github.com/cursor/plugins/tree/519d36aa98955bf680db01bcde5fdfba686dc901/pstack) (MIT, revision `519d36a`); its copyright and license notice are kept in [LICENSE](LICENSE).
+
+| pstack | here |
+|---|---|
+| `blast-radius` | `impact-review` (close adaptation) |
+| `prove-it-works` | `agent-implement`, `agent-review` |
+| `fix-root-causes` | `agent-implement`, `agent-review`, `quick-code-review` |
+| `attack-the-premise` | `agent-implement` |
+| `test-behavior-not-implementation` | `agent-review`, `quick-code-review` |
+| `in-your-own-words` | `agent-review` |
 
 ## License
 
